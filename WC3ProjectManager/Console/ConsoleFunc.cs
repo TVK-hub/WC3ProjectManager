@@ -16,7 +16,7 @@ namespace WC3ProjectManager
             if (res)
             {
                 Console.WriteLine($"Открыт проект: {WC3Project.Current?.Name}");
-                Properties.Settings.Default.LastProjectPath = path;
+                Properties.Settings.Default.LastProjectPath = WC3Project.Current?.Dir;
                 Properties.Settings.Default.Save();
             }
             else

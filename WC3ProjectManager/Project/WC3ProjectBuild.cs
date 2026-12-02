@@ -2,6 +2,7 @@
 {
     public class WC3ProjectBuild
     {
+        //Свойства
         public string GameVersion
         {
             get;
@@ -12,5 +13,16 @@
             get;
             set;
         } = "";
+
+        //Конструктор
+        public WC3ProjectBuild()
+        {
+
+        }
+        public WC3ProjectBuild(string gameVer, string language="Ru") : this()
+        {
+            GameVersion = gameVer;
+            Language = language;
+        }
     }
 }

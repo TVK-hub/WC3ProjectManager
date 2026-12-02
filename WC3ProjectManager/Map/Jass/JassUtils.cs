@@ -21,7 +21,11 @@ namespace WC3ProjectManager.Map.Jass
             builder.AppendLine("globals");
             foreach (IWC3Trigger t in triggers.All)
             {
-                builder.AppendLine("trigger "+ToTriggerVariable(t.Name)+" = null");
+                string name = ToTriggerVariable(t.Name);
+                if (IsValidTriggerName(name))
+                {
+                    builder.AppendLine("trigger " + name + " = null");
+                }
             }
             builder.AppendLine("endglobals");
             builder.AppendLine();
@@ -54,6 +58,10 @@ namespace WC3ProjectManager.Map.Jass
         }
 
         //Строки
+        public static bool IsValidTriggerName(string name)
+        {
+            return Regex.IsMatch(name, @"^[a-zA-Z_][a-zA-Z0-9_]*$");
+        }
         public static string ToTriggerName(string name)
         {
             return Regex.Replace(name, @"^\d+\)", "");

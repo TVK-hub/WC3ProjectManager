@@ -9,6 +9,7 @@
         Import   = 1 << 3,
         Strings  = 1 << 4,
 
+        None = 0,
         All = Config | Objects | Triggers | Import | Strings
     }
 }

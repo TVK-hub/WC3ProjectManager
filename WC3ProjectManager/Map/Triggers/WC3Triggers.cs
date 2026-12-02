@@ -1,6 +1,5 @@
 ﻿using WC3Files.Common.MPQ;
 using WC3Files.Triggers;
-using WC3ProjectManager.Map.Objects;
 namespace WC3ProjectManager.Map.Triggers
 {
     public class WC3Triggers

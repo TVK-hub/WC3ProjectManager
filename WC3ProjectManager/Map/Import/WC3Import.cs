@@ -92,7 +92,7 @@ namespace WC3ProjectManager.Map.Import
 
             //ini
             if (!dir.EndsWith("\\")) { dir += "\\"; }
-            IniFile[] files = IniFile.LoadFromDir(dir);
+            IniFile[] files = IniFile.LoadFromDir(dir, true);
             foreach (IniFile ini in files)
             {
                 foreach (var en in ini.Entries)

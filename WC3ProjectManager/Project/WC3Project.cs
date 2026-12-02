@@ -1,4 +1,6 @@
 ﻿using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Xml.Linq;
 using WC3ProjectManager.Map;
 using WC3ProjectManager.Map.Config;
 using WC3ProjectManager.Map.Import;
@@ -30,6 +32,7 @@ namespace WC3ProjectManager.Project
         /// <summary>
         /// Директория проекта
         /// </summary>
+        [JsonIgnore]
         public string Dir
         {
             set;
@@ -48,6 +51,7 @@ namespace WC3ProjectManager.Project
         /// <summary>
         /// Основная сборка
         /// </summary>
+        [JsonIgnore]
         public WC3ProjectBuild BaseBuild
         {
             get
@@ -55,7 +59,10 @@ namespace WC3ProjectManager.Project
                 return Builds[BaseBuildIndex];
             }
         }
-        public int BaseBuildIndex = 0;
+        public int BaseBuildIndex
+        {
+            set; get;
+        } = 0;
 
         /// <summary>
         /// Пути к разделам проекта
@@ -71,18 +78,62 @@ namespace WC3ProjectManager.Project
         {
 
         }
+        public WC3Project(WC3Map w3x)
+        {
+            Name = w3x.Info.LobbyInfo.Name;
+            Name = w3x.Strings.Resolve(Name);
+            Version = "1.0";
+            Dir = Path.GetDirectoryName(w3x.Path);
+            Builds.Add(new WC3ProjectBuild(w3x.GameVers));
+            Paths.Init(Dir);
+        }
         public static WC3Project? Current;
 
         //Загрузка
-        public static WC3Project Load(string dir)
+        public static WC3Project Load(string path)
         {
-            //Загрузка из JSON
-            string json = File.ReadAllText(dir+"/project.json");
-            WC3Project? prj = JsonSerializer.Deserialize<WC3Project>(json);
+            WC3Project? prj = null;
+            string ext = Path.GetExtension(path);
+            switch (ext)
+            {
+                case ".json":
+                    //Загрузка из JSON
+                    string json = File.ReadAllText(path);
+                    prj = JsonSerializer.Deserialize<WC3Project>(json);
 
-            //Директория
-            prj.Dir = dir;
-            prj.Paths.Init(dir);
+                    //Директория
+                    prj.Dir = Path.GetDirectoryName(path);
+                    prj.Paths.Init(prj.Dir);
+                    break;
+                case ".w3x":
+                    //Создать проект на основе карты
+                    WC3Map w3x = WC3Map.FromFile(path, "1.26a", WC3DataType.All);
+                    prj = new WC3Project(w3x);
+                    Current = prj;
+
+                    //Извлечь данные карты
+                    prj.Extract(w3x, WC3DataType.All);
+
+                    //Перенести карту в "Maps"
+                    if (!Directory.Exists(prj.Paths.Maps)) Directory.CreateDirectory(prj.Paths.Maps);
+                    FileInfo f = new FileInfo(path);
+                    f.MoveTo(prj.Paths.Maps+"/"+f.Name);
+
+                    //Сохранить файл проекта
+                    using (FileStream fstream = File.Create(prj.Dir+"\\project.json"))
+                    {
+                        JsonSerializerOptions options = new()
+                        {
+                            WriteIndented = true,
+                            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+                        };
+                        JsonSerializer.Serialize(fstream, prj, options);
+                    }
+                    break;
+                case "":
+                    prj = Load(path+"\\project.json");
+                    break;
+            }
             return prj;
         }
         public static bool TryLoad(string path, out WC3Project? prj)
@@ -123,6 +174,11 @@ namespace WC3ProjectManager.Project
                 map = WC3Map.FromFile(path, BaseBuild.GameVersion, dataType);
             }
 
+            //Извлечение
+            Extract(map, dataType);
+        }
+        public void Extract(WC3Map map, WC3DataType dataType)
+        {
             //Конфигурация
             if (dataType.HasFlag(WC3DataType.Config))
             {
