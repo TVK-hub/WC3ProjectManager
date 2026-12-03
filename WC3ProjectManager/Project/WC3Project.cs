@@ -69,23 +69,30 @@ namespace WC3ProjectManager.Project
         /// </summary>
         public WC3ProjectPaths Paths
         {
-            get;
-            set;
-        } = new();
+            get
+            {
+                return _Paths;
+            }
+            set
+            {
+                _Paths = value;
+                _Paths.Prj = this;
+            }
+        }
+        private WC3ProjectPaths _Paths;
 
         //Конструктор
         public WC3Project()
         {
-
+            Paths = new();
         }
-        public WC3Project(WC3Map w3x)
+        public WC3Project(WC3Map w3x) : this()
         {
             Name = w3x.Info.LobbyInfo.Name;
             Name = w3x.Strings.Resolve(Name);
             Version = "1.0";
             Dir = Path.GetDirectoryName(w3x.Path);
             Builds.Add(new WC3ProjectBuild(w3x.GameVers));
-            Paths.Init(Dir);
         }
         public static WC3Project? Current;
 
@@ -103,7 +110,6 @@ namespace WC3ProjectManager.Project
 
                     //Директория
                     prj.Dir = Path.GetDirectoryName(path);
-                    prj.Paths.Init(prj.Dir);
                     break;
                 case ".w3x":
                     //Создать проект на основе карты
@@ -115,9 +121,9 @@ namespace WC3ProjectManager.Project
                     prj.Extract(w3x, WC3DataType.All);
 
                     //Перенести карту в "Maps"
-                    if (!Directory.Exists(prj.Paths.Maps)) Directory.CreateDirectory(prj.Paths.Maps);
+                    if (!Directory.Exists(prj.Paths.MapsFull)) Directory.CreateDirectory(prj.Paths.MapsFull);
                     FileInfo f = new FileInfo(path);
-                    f.MoveTo(prj.Paths.Maps+"/"+f.Name);
+                    f.MoveTo(prj.Paths.MapsFull+"/"+f.Name);
 
                     //Сохранить файл проекта
                     using (FileStream fstream = File.Create(prj.Dir+"\\project.json"))
@@ -148,7 +154,7 @@ namespace WC3ProjectManager.Project
                 prj = null;
                 res = false;
 #if DEBUG
-                throw exc;
+                //throw exc;
 #endif
             }
             return res;
@@ -163,13 +169,13 @@ namespace WC3ProjectManager.Project
             WC3Map map;
             if (string.IsNullOrEmpty(path))
             {
-                map = WC3Map.FirstFromDir(Paths.Maps, BaseBuild.GameVersion, dataType);
+                map = WC3Map.FirstFromDir(Paths.MapsFull, BaseBuild.GameVersion, dataType);
             }
             else
             {
                 if (!File.Exists(path))
                 {
-                    path = Paths.Maps + "\\" + path;
+                    path = Paths.MapsFull + "\\" + path;
                 }
                 map = WC3Map.FromFile(path, BaseBuild.GameVersion, dataType);
             }
@@ -182,25 +188,25 @@ namespace WC3ProjectManager.Project
             //Конфигурация
             if (dataType.HasFlag(WC3DataType.Config))
             {
-                map.Config.SaveToProject(Paths.Config);
+                map.Config.SaveToProject(Paths.ConfigFull);
             }
 
             //Объекты
             if (dataType.HasFlag(WC3DataType.Objects))
             {
-                map.Objects.SaveToProject(Paths.Objects.First());
+                map.Objects.SaveToProject(Paths.ObjectsFull.First());
             }
 
             //Триггеры
             if (dataType.HasFlag(WC3DataType.Triggers))
             {
-                map.Triggers.SaveToProject(Paths.Triggers.First());
+                map.Triggers.SaveToProject(Paths.TriggersFull.First());
             }
 
             //Импорт
             if (dataType.HasFlag(WC3DataType.Import))
             {
-                map.Import.SaveToProject(Paths.Import);
+                map.Import.SaveToProject(Paths.ImportFull);
             }
         }
 
@@ -210,22 +216,22 @@ namespace WC3ProjectManager.Project
         public void Inject(string path, WC3DataType dataType)
         {
             //Данные на внедрение
-            WC3Config?     cf = dataType.HasFlag(WC3DataType.Config) ? WC3Config.LoadFromDir(Paths.Config) : null;
-            WC3ObjectsSet? objs = dataType.HasFlag(WC3DataType.Objects) ? WC3ObjectsSet.LoadFromDirs(Paths.Objects, BaseBuild.GameVersion) : null;
-            WC3Triggers?   triggers = dataType.HasFlag(WC3DataType.Triggers) ? WC3Triggers.LoadFromDirs(Paths.Triggers) : null;
-            WC3Import?     import   = dataType.HasFlag(WC3DataType.Import)   ? WC3Import.LoadFromDir(Paths.Import) : null;
+            WC3Config?     cf = dataType.HasFlag(WC3DataType.Config) ? WC3Config.LoadFromDir(Paths.ConfigFull) : null;
+            WC3ObjectsSet? objs = dataType.HasFlag(WC3DataType.Objects) ? WC3ObjectsSet.LoadFromDirs(Paths.ObjectsFull, BaseBuild.GameVersion) : null;
+            WC3Triggers?   triggers = dataType.HasFlag(WC3DataType.Triggers) ? WC3Triggers.LoadFromDirs(Paths.TriggersFull) : null;
+            WC3Import?     import   = dataType.HasFlag(WC3DataType.Import)   ? WC3Import.LoadFromDir(Paths.ImportFull) : null;
 
             //Карты
             WC3Map[] maps;
             if (string.IsNullOrEmpty(path))
             {
-                maps = WC3Map.FromDir(Paths.Maps, BaseBuild.GameVersion, dataType);
+                maps = WC3Map.FromDir(Paths.MapsFull, BaseBuild.GameVersion, dataType);
             }
             else
             {
                 if (!File.Exists(path))
                 {
-                    path = Paths.Maps+"\\"+path;
+                    path = Paths.MapsFull+"\\"+path;
                 }
                 maps = [WC3Map.FromFile(path, BaseBuild.GameVersion, dataType)];
             }
@@ -259,13 +265,13 @@ namespace WC3ProjectManager.Project
             WC3Map[] maps;
             if (string.IsNullOrEmpty(path))
             {
-                maps = WC3Map.FromDir(Paths.Maps, BaseBuild.GameVersion, dataType);
+                maps = WC3Map.FromDir(Paths.MapsFull, BaseBuild.GameVersion, dataType);
             }
             else
             {
                 if (!File.Exists(path))
                 {
-                    path = Paths.Maps + "\\" + path;
+                    path = Paths.MapsFull + "\\" + path;
                 }
                 maps = [WC3Map.FromFile(path, BaseBuild.GameVersion, dataType)];
             }
@@ -296,7 +302,7 @@ namespace WC3ProjectManager.Project
         public void Check()
         {
             //Тестовый файл
-            WC3Triggers triggers = WC3Triggers.LoadFromDirs(Paths.Triggers);
+            WC3Triggers triggers = WC3Triggers.LoadFromDirs(Paths.TriggersFull);
             JassFile testFile = JassFile.Build(Dir + "\\test.j", triggers);
 
             //Проверка

@@ -19,7 +19,7 @@
         {
 
         }
-        public WC3ProjectBuild(string gameVer, string language="Ru") : this()
+        public WC3ProjectBuild(string gameVer, string language="ru") : this()
         {
             GameVersion = gameVer;
             Language = language;

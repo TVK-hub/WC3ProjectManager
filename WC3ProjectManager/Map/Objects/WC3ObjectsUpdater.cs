@@ -25,8 +25,7 @@ namespace WC3ProjectManager.Map.Objects
         public void FromW3slk(SlkFile slk, string slkName, bool baseTable = false)
         {
             //Мета
-            string gameVer = WC3Project.Current.BaseBuild.GameVersion;
-            ObjMetadata metadata = WC3Metadata.GetByVers(gameVer).Objects[Objs.WC3Type];
+            ObjMetadata metadata = WC3Metadata.GetByVers(Objs.GameVers).Objects[Objs.WC3Type];
             var metaLst = metadata.SlkRecords[slkName];
 
             //Записи
@@ -85,8 +84,7 @@ namespace WC3ProjectManager.Map.Objects
         public void FromW3ini(IniFile ini)
         {
             //Мета
-            string gameVer = WC3Project.Current.BaseBuild.GameVersion;
-            ObjMetadata metadata = WC3Metadata.GetByVers(gameVer).Objects[Objs.WC3Type];
+            ObjMetadata metadata = WC3Metadata.GetByVers(Objs.GameVers).Objects[Objs.WC3Type];
             var metaLst = metadata.SlkRecords["Profile"];
 
             //Записи
@@ -216,8 +214,7 @@ namespace WC3ProjectManager.Map.Objects
                 foreach (W3objField f in m.Fields)
                 {
                     //Поле
-                    string gameVer = WC3Project.Current.BaseBuild.GameVersion;
-                    ObjMetadata metadata = WC3Metadata.GetByVers(gameVer).Objects[Objs.WC3Type];
+                    ObjMetadata metadata = WC3Metadata.GetByVers(Objs.GameVers).Objects[Objs.WC3Type];
                     var fMeta = metadata.Records[f.Id];
                     WC3ObjectField? objField; if (!obj.Fields.TryGetByIdLvl(fMeta.Id, f.Level, out objField))
                     {

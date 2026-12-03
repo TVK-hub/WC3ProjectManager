@@ -1,7 +1,12 @@
-﻿namespace WC3ProjectManager.Project
+﻿using System.Text.Json.Serialization;
+
+namespace WC3ProjectManager.Project
 {
     public class WC3ProjectPaths
     {
+        //Проект
+        public WC3Project Prj;
+
         //Директории
         public string Build
         {
@@ -34,21 +39,69 @@
             set;
         } = "Import";
 
-        //Инициализация
-        public void Init(string dir)
+        //Полные директории
+        [JsonIgnore]
+        public string BuildFull
         {
-            Build = Path.Combine(dir, Build);
-            Maps = Path.Combine(dir, Maps);
-            Config = Path.Combine(dir, Config);
-            Import = Path.Combine(dir, Import);
-            for (int i = 0; i < Objects.Length; i++)
+            get
             {
-                Objects[i] = Path.Combine(dir, Objects[i]);
+                return Path.Combine(Prj.Dir, Build);
             }
-            for (int i = 0; i < Triggers.Length; i++)
+        }
+        [JsonIgnore]
+        public string MapsFull
+        {
+            get
             {
-                Triggers[i] = Path.Combine(dir, Triggers[i]);
+                return Path.Combine(Prj.Dir, Maps);
             }
+        }
+        [JsonIgnore]
+        public string ConfigFull
+        {
+            get
+            {
+                return Path.Combine(Prj.Dir, Config);
+            }
+        }
+        [JsonIgnore]
+        public string[] ObjectsFull
+        {
+            get
+            {
+                string[] trgs = new string[Objects.Length];
+                for (int i = 0; i < trgs.Length; i++)
+                {
+                    trgs[i] = Path.Combine(Prj.Dir, Objects[i]);
+                }
+                return trgs;
+            }
+        }
+        [JsonIgnore]
+        public string[] TriggersFull
+        {
+            get
+            {
+                string[] trgs = new string[Triggers.Length];
+                for (int i = 0; i < trgs.Length; i++)
+                {
+                    trgs[i] = Path.Combine(Prj.Dir, Triggers[i]);
+                }
+                return trgs;
+            }
+        }
+        [JsonIgnore]
+        public string ImportFull
+        {
+            get
+            {
+                return Path.Combine(Prj.Dir, Import);
+            }
+        }
+
+        //Конструктор
+        public WC3ProjectPaths()
+        {
         }
     }
 }
