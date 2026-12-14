@@ -29,6 +29,7 @@
                 case "silenceFlags":
                 case "fullFlags":
                 case "pickFlags":
+                case "spellDetail":
                     valueType = W3objValueType.Int;
                     break;
                 case "real":

@@ -1,4 +1,5 @@
-﻿using WC3Files;
+﻿using System.Collections.Specialized;
+using WC3Files;
 using WC3Files.Common.Ini;
 using WC3Files.Common.MPQ;
 namespace WC3ProjectManager.Map.Import
@@ -97,24 +98,28 @@ namespace WC3ProjectManager.Map.Import
             {
                 foreach (var en in ini.Entries)
                 {
-                    //Обычная запись
-                    int discStarInx = en.Name.IndexOf('*');
-                    int impStarInx = en.Value.IndexOf('*');
+                    //Запись
+                    string enName = en.Name;
+                    string enValue = (!String.IsNullOrEmpty(en.Value)) ? en.Value : enName;
+                    int discStarInx = enName.IndexOf('*');
+                    int impStarInx = enValue.IndexOf('*');
+
+                    //Простая
                     if (discStarInx == -1)
                     {
                         WC3ImportRecord r = new WC3ImportRecord();
-                        r.DiscPath = en.Name;
-                        r.ImportPath = en.Value;
+                        r.DiscPath = enName;
+                        r.ImportPath = enValue;
                         r.FileData = File.ReadAllBytes(dir + r.DiscPath);
                         imp.Records.Add(r);
                     }
-                    //Запись со звёздочкой
+                    //Со звёздочкой
                     else
                     {
                         //Пути к файлам
-                        string fDir = dir+en.Name[0..discStarInx];
-                        string fPattern = en.Name[discStarInx..];
-                        string[] pathes = Directory.GetFiles(fDir, fPattern);
+                        string fDir = dir+enName[0..discStarInx];
+                        string fPattern = enName[discStarInx..];
+                        string[] pathes = Directory.GetFiles(fDir, fPattern, SearchOption.AllDirectories);
 
                         //Перечисление файлов
                         foreach (string fPath in pathes)
@@ -129,7 +134,7 @@ namespace WC3ProjectManager.Map.Import
 
                             //Пути
                             r.DiscPath = fPath.Remove(0, dir.Length);
-                            r.ImportPath = en.Value[0..impStarInx] + name + en.Value[(impStarInx+1)..];
+                            r.ImportPath = enValue[0..impStarInx] + name + enValue[(impStarInx+1)..];
 
                             //Данные
                             r.FileData = File.ReadAllBytes(fPath);
