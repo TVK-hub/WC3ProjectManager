@@ -3,24 +3,24 @@
   "WorkspaceRootPath": "C:\\Development\\VisualStudio\\WC3ProjectManager\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\import\\wc3import.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\import\\wc3import.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\jass\\parser\\jassparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\jass\\parser\\jassparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2C4E85D4-FB71-486F-AAC0-91B53BB118BA}|WC3Files\\WC3Files.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3files\\common\\mpq\\mpqarchive.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2C4E85D4-FB71-486F-AAC0-91B53BB118BA}|WC3Files\\WC3Files.csproj|solutionrelative:wc3files\\common\\mpq\\mpqarchive.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\jass\\lexer\\jasslexer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\jass\\lexer\\jasslexer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2C4E85D4-FB71-486F-AAC0-91B53BB118BA}|WC3Files\\WC3Files.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3files\\objects\\w3objvaluetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2C4E85D4-FB71-486F-AAC0-91B53BB118BA}|WC3Files\\WC3Files.csproj|solutionrelative:wc3files\\objects\\w3objvaluetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\jass\\jassfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\jass\\jassfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\jass\\lexer\\jasstokentype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\jass\\lexer\\jasstokentype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\project\\wc3project.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\project\\wc3project.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\jass\\lexer\\jasstokendefinition.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\jass\\lexer\\jasstokendefinition.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,69 +30,77 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "WC3Import.cs",
-              "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Import\\WC3Import.cs",
-              "RelativeDocumentMoniker": "WC3ProjectManager\\Map\\Import\\WC3Import.cs",
-              "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Import\\WC3Import.cs",
-              "RelativeToolTip": "WC3ProjectManager\\Map\\Import\\WC3Import.cs",
-              "ViewState": "AgIAADIAAAAAAAAAAAAIwF8AAAA8AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T14:26:18.559Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "W3objValueType.cs",
-              "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3Files\\Objects\\W3objValueType.cs",
-              "RelativeDocumentMoniker": "WC3Files\\Objects\\W3objValueType.cs",
-              "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3Files\\Objects\\W3objValueType.cs",
-              "RelativeToolTip": "WC3Files\\Objects\\W3objValueType.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAIwB8AAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-10T14:51:22.672Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "MpqArchive.cs",
-              "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3Files\\Common\\MPQ\\MpqArchive.cs",
-              "RelativeDocumentMoniker": "WC3Files\\Common\\MPQ\\MpqArchive.cs",
-              "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3Files\\Common\\MPQ\\MpqArchive.cs",
-              "RelativeToolTip": "WC3Files\\Common\\MPQ\\MpqArchive.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAtwBwAAAANAAAAAAAAAA==",
+              "Title": "JassLexer.cs",
+              "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Jass\\Lexer\\JassLexer.cs",
+              "RelativeDocumentMoniker": "WC3ProjectManager\\Map\\Jass\\Lexer\\JassLexer.cs",
+              "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Jass\\Lexer\\JassLexer.cs",
+              "RelativeToolTip": "WC3ProjectManager\\Map\\Jass\\Lexer\\JassLexer.cs",
+              "ViewState": "AgIAAJEAAAAAAAAAAAAmwJUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-10T13:59:41.389Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Program.cs",
-              "RelativeDocumentMoniker": "WC3ProjectManager\\Program.cs",
-              "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Program.cs",
-              "RelativeToolTip": "WC3ProjectManager\\Program.cs",
-              "ViewState": "AgIAAAQAAAAAAAAAAAAkwEAAAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T04:57:08.44Z"
+              "WhenOpened": "2026-12-21T10:09:38.995Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "WC3Project.cs",
-              "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Project\\WC3Project.cs",
-              "RelativeDocumentMoniker": "WC3ProjectManager\\Project\\WC3Project.cs",
-              "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Project\\WC3Project.cs",
-              "RelativeToolTip": "WC3ProjectManager\\Project\\WC3Project.cs",
-              "ViewState": "AgIAAF8AAAAAAAAAAAAtwGwAAAA6AAAAAAAAAA==",
+              "Title": "JassTokenDefinition.cs",
+              "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Jass\\Lexer\\JassTokenDefinition.cs",
+              "RelativeDocumentMoniker": "WC3ProjectManager\\Map\\Jass\\Lexer\\JassTokenDefinition.cs",
+              "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Jass\\Lexer\\JassTokenDefinition.cs",
+              "RelativeToolTip": "WC3ProjectManager\\Map\\Jass\\Lexer\\JassTokenDefinition.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAA4AAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-21T20:57:34.055Z"
+              "WhenOpened": "2026-12-21T10:08:22.278Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "JassTokenType.cs",
+              "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Jass\\Lexer\\JassTokenType.cs",
+              "RelativeDocumentMoniker": "WC3ProjectManager\\Map\\Jass\\Lexer\\JassTokenType.cs",
+              "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Jass\\Lexer\\JassTokenType.cs",
+              "RelativeToolTip": "WC3ProjectManager\\Map\\Jass\\Lexer\\JassTokenType.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAmwBAAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T09:58:53.104Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "JassParser.cs",
+              "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Jass\\Parser\\JassParser.cs",
+              "RelativeDocumentMoniker": "WC3ProjectManager\\Map\\Jass\\Parser\\JassParser.cs",
+              "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Jass\\Parser\\JassParser.cs",
+              "RelativeToolTip": "WC3ProjectManager\\Map\\Jass\\Parser\\JassParser.cs",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAAADsAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T04:37:40.787Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "JassFile.cs",
+              "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Jass\\JassFile.cs",
+              "RelativeDocumentMoniker": "WC3ProjectManager\\Map\\Jass\\JassFile.cs",
+              "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Jass\\JassFile.cs",
+              "RelativeToolTip": "WC3ProjectManager\\Map\\Jass\\JassFile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T17:04:04.99Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using WC3ProjectManager.Map.Jass.Lexer;
 using WC3ProjectManager.Map.Triggers;
 namespace WC3ProjectManager.Map.Jass
 {
@@ -69,6 +70,13 @@ namespace WC3ProjectManager.Map.Jass
         public static string ToTriggerVariable(string name)
         {
             return "gg_trg_" + name.Replace(' ', '_');
+        }
+
+        //Объекты
+        public static string SetUnitsHashtable(string code)
+        {
+            List<JassToken> tokens = JassLexer.Tokenize(code);
+            return code;
         }
     }
 }
