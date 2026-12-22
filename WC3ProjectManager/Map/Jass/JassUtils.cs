@@ -148,7 +148,7 @@ namespace WC3ProjectManager.Map.Jass
                 funcs.Add("}");
 
                 //Вызов
-                calls.Add($"    {funcName}.execute()");
+                calls.Add($"    {funcName}.evaluate()");
             }
             j.AppendJoin('\n', funcs);
             j.AppendLine("private void onInit(){");
