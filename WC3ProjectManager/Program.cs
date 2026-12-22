@@ -7,7 +7,7 @@ internal class Program
     {
         //Имя
         AssemblyName asmName = Assembly.GetExecutingAssembly().GetName();
-        Console.Title = $"{asmName.Name}_v{asmName.Version}";
+        Console.Title = $"{asmName.Name} v{asmName.Version}";
         
         //Кодировка
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
