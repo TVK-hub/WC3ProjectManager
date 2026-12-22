@@ -84,6 +84,7 @@ namespace WC3ProjectManager
     public static class ToolsPaths
     {
         public static readonly string AdicHelperDir = AppContext.BaseDirectory + "Tools\\AdicHelper";
+        public static readonly string AdicHelperLibs = AdicHelperDir + "\\lib";
         public static readonly string AdicHelper = AdicHelperDir + "\\AdicHelper.exe";
         public static readonly string AdicHelperParsed = AdicHelperDir + "\\parsed_war3map.j";
 

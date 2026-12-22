@@ -1,11 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using WC3Files.Objects;
 using WC3ProjectManager.Map.Jass.Lexer;
+using WC3ProjectManager.Map.Objects;
 using WC3ProjectManager.Map.Triggers;
+using WC3ProjectManager.Project;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace WC3ProjectManager.Map.Jass
 {
     public static class JassUtils
@@ -72,11 +77,91 @@ namespace WC3ProjectManager.Map.Jass
             return "gg_trg_" + name.Replace(' ', '_');
         }
 
-        //Объекты
-        public static string SetUnitsHashtable(string code)
+        //Данные РО
+        private static void GenerateObjectsDataLib()
         {
-            List<JassToken> tokens = JassLexer.Tokenize(code);
-            return code;
+            WC3Project prj = WC3Project.Current;
+            StringBuilder j = new StringBuilder();
+            string fileName = "ObjectsData.j";
+            if (!File.Exists(prj.Paths.MapsFull + "\\" + fileName))
+            {
+                //Библиотека
+                string libName = Path.GetFileNameWithoutExtension(fileName);
+                j.AppendLine($"#guard {libName}");
+                j.AppendLine($"library {libName}");
+
+                //Хэш-таблица
+                string hashName = "DataHash";
+                j.AppendLine($"hashtable {hashName} = InitHashtable()");
+
+                //Функции
+                j.AppendLine("string GetFieldStr(int objId, int fId){");
+                j.AppendLine($"  return LoadStr({hashName}, objId, fId)");
+                j.AppendLine("}");
+                j.AppendLine("int GetFieldInt(int objId, int fId){");
+                j.AppendLine($"  return LoadInteger({hashName}, objId, fId)");
+                j.AppendLine("}");
+                j.AppendLine("real GetFieldReal(int objId, int fId){");
+                j.AppendLine($"  return LoadReal({hashName}, objId, fId)");
+                j.AppendLine("}");
+
+                //Завершение
+                j.AppendLine("endlibrary");
+
+                //Создать файл
+                File.WriteAllText(prj.Paths.MapsFull + "\\" + fileName, j.ToString());
+                File.WriteAllText(ToolsPaths.AdicHelperLibs + "\\" + fileName, j.ToString());
+            }
+        }
+        public static void GenerateDataLib(string fileName, W3objTypes t)
+        {
+            //Проект и билдер
+            WC3Project prj = WC3Project.Current;
+            StringBuilder j = new StringBuilder();
+            string objLibName = "ObjectsData";
+
+            //Библиотека
+            string tStr = W3objTypesEx.ToString(t);
+            string libName = Path.GetFileNameWithoutExtension(fileName);
+            j.AppendLine($"#guard {libName}");
+            j.AppendLine($"include \"{objLibName}.j\"");
+            j.AppendLine($"library {libName} initializer onInit uses {objLibName}");
+
+            //Функции и вызовы
+            string hashName = "DataHash";
+            List<string> funcs = new List<string>();
+            List<string> calls = new List<string>();
+            WC3ObjectsSet? objs = WC3ObjectsSet.LoadFromDirs(prj.Paths.ObjectsFull, prj.BaseBuild.GameVersion);
+            foreach (WC3Object obj in objs[t].Values)
+            {
+                //Функция
+                string funcName = "Init_" + obj.Id;
+                funcs.Add("private void " + funcName + "() {");
+                foreach (WC3ObjectField f in obj.Fields.Values)
+                {
+                    if (!string.IsNullOrEmpty(f.Id))
+                    {
+                        string v = f.Value.ToString().Replace("\"", "''").Replace("\\", "\\\\");
+                        funcs.Add($"    SaveStr({hashName}, '{obj.Id}', '{f.Id}', \"{v}\")");
+                    }
+                }
+                funcs.Add("}");
+
+                //Вызов
+                calls.Add($"    {funcName}.execute()");
+            }
+            j.AppendJoin('\n', funcs);
+            j.AppendLine("private void onInit(){");
+            j.AppendJoin('\n', calls);
+            j.AppendLine("}");
+
+            //Завершение
+            j.AppendLine("endlibrary");
+
+            //Файлы
+            File.WriteAllText(prj.Paths.MapsFull+"\\"+fileName, j.ToString());
+            File.WriteAllText(ToolsPaths.AdicHelperLibs+"\\"+fileName, j.ToString());
+            GenerateObjectsDataLib(); //Общая библиотека
         }
     }
 }

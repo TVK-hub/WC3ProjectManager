@@ -2,7 +2,6 @@
 using WC3Files.Common.MPQ;
 using WC3Files.Objects;
 using WC3ProjectManager.Map.Strings;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace WC3ProjectManager.Map.Objects
 {
     public class WC3ObjectsSet : Dictionary<W3objTypes, WC3Objects>

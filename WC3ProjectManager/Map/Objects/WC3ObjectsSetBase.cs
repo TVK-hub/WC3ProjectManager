@@ -1,5 +1,4 @@
-﻿using WC3Files.Metadata;
-using WC3Files.Objects;
+﻿using WC3Files.Objects;
 using WC3ProjectManager.Map.Strings;
 
 namespace WC3ProjectManager.Map.Objects

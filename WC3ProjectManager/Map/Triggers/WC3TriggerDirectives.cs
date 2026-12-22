@@ -1,4 +1,9 @@
-﻿namespace WC3ProjectManager.Map.Triggers
+﻿using System.Diagnostics;
+using WC3Files.Objects;
+using WC3ProjectManager.Map.Jass;
+using static System.Net.Mime.MediaTypeNames;
+
+namespace WC3ProjectManager.Map.Triggers
 {
     public static class WC3TriggerDirectives
     {
@@ -8,9 +13,10 @@
             {
                 List<string> lines = new(trg.Code.Split('\n'));
                 List<string> code = new();
-                foreach (string line in lines)
+                for (int i = 0; i < lines.Count; i++)
                 {
-                    switch (line.Trim().ToLower())
+                    string line = lines[i];
+                    switch (line.Trim())
                     {
                         case "//@init":
                             trg.RunOnInit = true;
@@ -20,6 +26,14 @@
                             break;
                         case "//@initiallyoff":
                             trg.IsInitiallyOff = true;
+                            break;
+                        case "include \"UnitsData.j\"":
+                            JassUtils.GenerateDataLib("UnitsData.j", W3objTypes.Unit);
+                            code.Add(line);
+                            break;
+                        case "include \"AbilitiesData.j\"":
+                            JassUtils.GenerateDataLib("AbilitiesData.j", W3objTypes.Ability);
+                            code.Add(line);
                             break;
 
                         default:
