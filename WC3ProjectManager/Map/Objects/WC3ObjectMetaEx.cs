@@ -38,6 +38,24 @@ namespace WC3ProjectManager.Map.Objects
                 {
                     recs = recs.FindAll(itm => (int?)itm.GetFieldValue("useItem") == 1);
                 }
+                //Способность
+                else if (obj.WC3Type == W3objTypes.Ability)
+                {
+                    recs = new List<ObjMetadataRecord>(recs);
+                    int i = 0; while (i < recs.Count)
+                    {
+                        string id = (string.IsNullOrEmpty(obj.BaseId)) ? obj.Id : obj.BaseId;
+                        ObjMetadataRecord itm = recs[i];
+                        List<string> useLst = itm.GetFieldValue("useSpecific")?.ToString().Split(',').ToList() ?? new();
+                        List<string> notLst = itm.GetFieldValue("notSpecific")?.ToString().Split(',').ToList() ?? new();
+                        if ((useLst.Count > 0 && !useLst.Contains(id)) || (notLst.Count > 0 && notLst.Contains(id)))
+                        {
+                            recs.RemoveAt(i);
+                            continue;
+                        }
+                        i++;
+                    }
+                }
             }
             return recs;
         }

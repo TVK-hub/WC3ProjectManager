@@ -91,10 +91,10 @@
             private set;
             get;
         } = new();
-        public object? GetFieldValue(string id)
+        public object? GetFieldValue(string name)
         {
             object? value = null;
-            if (Fields.TryGetValue(id, out ObjMetadataField f))
+            if (Fields.TryGetValue(name, out ObjMetadataField f))
             {
                 value = f.Value;
             }

@@ -37,7 +37,7 @@ namespace WC3Files.Metadata.Objects
         }
         public bool TryGetAllByName(string name, out List<ObjMetadataRecord>? f)
         {
-            bool res = _DictByName.TryGetValue(name, out f);
+            bool res = _DictByName.TryGetValue(name.ToLower(), out f);
             return res;
         }
         //public Dictionary<int, ObjMetadataRecord> GetRecordsInxDict(string name)
@@ -57,10 +57,10 @@ namespace WC3Files.Metadata.Objects
         public void Add(ObjMetadataRecord r)
         {
             _List.Add(r);
-            List<ObjMetadataRecord>? lstNamed; if(!_DictByName.TryGetValue(r.Name, out lstNamed))
+            List<ObjMetadataRecord>? lstNamed; if(!_DictByName.TryGetValue(r.Name.ToLower(), out lstNamed))
             {
                 lstNamed = new List<ObjMetadataRecord>();
-                _DictByName[r.Name] = lstNamed;
+                _DictByName[r.Name.ToLower()] = lstNamed;
             }
             lstNamed.Add(r);
         }

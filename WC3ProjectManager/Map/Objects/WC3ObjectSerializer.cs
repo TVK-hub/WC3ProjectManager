@@ -14,14 +14,17 @@ namespace WC3ProjectManager.Map.Objects
             //Файл
             IniFile ini = new IniFile();
 
+            //Макс. уровней
+            WC3ObjectField? fLvls = obj.Fields.GetByName("levels");
+            if (fLvls == null) fLvls = obj.Fields.GetByName("numVar");
+            if (fLvls == null) fLvls = obj.Fields.GetByName("maxlevel");
+
             //Записи
             int nameMaxLen = 0;
             Dictionary<IniEntry, WC3ObjectField> fieldsDict = new();
-            WC3ObjectField? fLvls = obj.Fields.GetByName("levels");
-            if (fLvls == null) fLvls = obj.Fields.GetByName("numVar");
             foreach (WC3ObjectField f in obj.Fields.Values)
             {
-                //Лишний уровень?
+                //Лишний уровень
                 if (fLvls != null && f.Level > (int)fLvls.Value) { continue; }
 
                 //Секция
@@ -47,7 +50,7 @@ namespace WC3ProjectManager.Map.Objects
                     e.Name = f.Name;
                 }
                 if (f.Level > 0) { e.Name += " " + f.Level; }
-                if (!string.IsNullOrEmpty(f.Id)) { e.Name = f.Id + " | " + e.Name; }
+                if (!string.IsNullOrEmpty(f.Id) && e.Name != f.Id) { e.Name = f.Id + " | " + e.Name; }
                 nameMaxLen = Math.Max(nameMaxLen, e.Name.Length);
 
                 //Значение

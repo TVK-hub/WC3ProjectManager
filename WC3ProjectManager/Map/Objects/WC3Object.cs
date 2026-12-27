@@ -1,6 +1,4 @@
-﻿using Microsoft.VisualBasic;
-using System.Globalization;
-using WC3Files.Common.Ini;
+﻿using System.Globalization;
 using WC3Files.Metadata;
 using WC3Files.Metadata.Objects;
 using WC3Files.Objects;
@@ -84,7 +82,7 @@ namespace WC3ProjectManager.Map.Objects
             set
             {
                 var f = Fields.GetByName("Type");
-                if (f == null) { Fields.Create("", "Type", value, 0); }
+                if (f == null) { Fields.Create("Type", "Type", value, 0); }
                 else { f.Value = value; }
             }
         }

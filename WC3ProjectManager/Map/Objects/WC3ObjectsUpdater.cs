@@ -52,14 +52,18 @@ namespace WC3ProjectManager.Map.Objects
                 //Поля
                 for (int c = 1; c < slk.ColumnsCount; c++)
                 {
-                    //Имя и уровень
-                    int lvl;
+                    //Имя, уровень, указатель
+                    int lvl; int ptr;
                     string? fName = (string?)slk[0, c];
                     if (fName == null) { continue; }
-                    fName = ParseFieldName(fName, obj, out lvl, metaLst);
+                    fName = ParseFieldName(fName, obj, out lvl, out ptr, metaLst);
 
                     //Метаданные
-                    ObjMetadataRecord? meta = metaLst.GetByObject(obj, fName);
+                    var metaRecs = metaLst.GetAllByObject(obj, fName);
+                    ObjMetadataRecord? meta = null; if (metaRecs != null && ptr < metaRecs.Count)
+                    {
+                        meta = metaRecs[ptr];
+                    }
                     if (meta == null) { continue; }
 
                     //Id
@@ -114,8 +118,8 @@ namespace WC3ProjectManager.Map.Objects
                             //Запись
                             ent = sec.Entries[i];
 
-                            //Имя и уровень
-                            string name; int lvl;
+                            //Имя, уровень, указатель
+                            string name; int lvl; int ptr;
                             if (ent.Name == meta.Name)
                             {
                                 name = ent.Name;
@@ -123,7 +127,7 @@ namespace WC3ProjectManager.Map.Objects
                             }
                             else
                             {
-                                name = ParseFieldName(ent.Name, obj, out lvl, metaLst); lvl++;
+                                name = ParseFieldName(ent.Name, obj, out lvl, out ptr, metaLst); lvl++;
                             }
                             if (name != meta.Name) { i--; break; }
 
@@ -213,24 +217,42 @@ namespace WC3ProjectManager.Map.Objects
                 //Поля
                 foreach (W3objField f in m.Fields)
                 {
-                    //Поле
+                    //Метаданные
                     ObjMetadata metadata = WC3Metadata.GetByVers(Objs.GameVers).Objects[Objs.WC3Type];
                     var fMeta = metadata.Records[f.Id];
+
+                    //Значение
+                    object v = f.Value;
+                    if (v is string vStr) { v = Strings.Resolve(vStr); }
+
+                    //Поле
                     WC3ObjectField? objField; if (!obj.Fields.TryGetByIdLvl(fMeta.Id, f.Level, out objField))
                     {
-                        obj.Fields.Create(fMeta.Id, fMeta.Name, f.Value, f.Level);
+                        //Предыдущие
+                        object? vDef = fMeta.GetFieldValue("minVal");
+                        for (int lvl = 1; lvl < f.Level; lvl++)
+                        {
+                            if (!obj.Fields.TryGetByIdLvl(fMeta.Id, lvl, out WC3ObjectField? fOut))
+                            {
+                                obj.Fields.Create(fMeta.Id, fMeta.Name, vDef, lvl);
+                            }
+                        }
+
+                        //Текущее
+                        obj.Fields.Create(fMeta.Id, fMeta.Name, v, f.Level);
                     }
                     else
                     {
-                        objField.Value = f.Value;
+                        objField.Value = v;
                     }
                 }
             }
         }
 
         //Общие
-        private string ParseFieldName(string fName, WC3Object? obj, out int lvl, ObjMetadataRecords metaLst)
+        private string ParseFieldName(string fName, WC3Object? obj, out int lvl, out int pointer, ObjMetadataRecords metaLst)
         {
+            //Уровень
             lvl = 0;
             if (metaLst.GetByObject(obj, fName) == null)
             {
@@ -244,6 +266,17 @@ namespace WC3ProjectManager.Map.Objects
                     fName = fName.Substring(0, i + 1);
                 }
             }
+
+            //Указатель
+            pointer = 0;
+            char ch = fName[fName.Length - 1];
+            if (metaLst.GetByObject(obj, fName) == null && char.IsUpper(ch))
+            {
+                fName = fName.Remove(fName.Length-1);
+                pointer = ch - 'A';
+            }
+
+            //Указатель
             return fName;
         }
         private Dictionary<int, string> ParseFieldValue(string str, ObjMetadataRecord meta)

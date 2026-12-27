@@ -5,7 +5,7 @@ internal class Program
 {
     static void Main(string[] args)
     {
-        //Имя
+        //Заголовок
         AssemblyName asmName = Assembly.GetExecutingAssembly().GetName();
         Console.Title = $"{asmName.Name} v{asmName.Version}";
         
