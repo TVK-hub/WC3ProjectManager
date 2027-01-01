@@ -257,7 +257,7 @@ namespace WC3ProjectManager.Project
         }
 
         /// <summary>
-        /// Очистить триггеры в картах.
+        /// Очистить данные в картах.
         /// </summary>
         public void Clear(string path, WC3DataType dataType)
         {

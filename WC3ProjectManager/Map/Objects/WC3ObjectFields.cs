@@ -4,7 +4,7 @@ namespace WC3ProjectManager.Map.Objects
     public class WC3ObjectFields
     {
         //Список
-        private List<WC3ObjectField> _List = new();
+        //private List<WC3ObjectField> _List = new();
         public Dictionary<(string Id, int Level), WC3ObjectField>.ValueCollection Values
         {
             get
@@ -27,7 +27,7 @@ namespace WC3ProjectManager.Map.Objects
             }
             set
             {
-                _DictByIdLvl[(id, lvl)] = value;
+                if (!string.IsNullOrEmpty(id)) _DictByIdLvl[(id, lvl)] = value;
                 _DictByName[(value.Name, lvl)] = value;
             }
         }

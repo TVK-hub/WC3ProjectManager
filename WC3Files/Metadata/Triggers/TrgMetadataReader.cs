@@ -21,15 +21,30 @@ namespace WC3Files.Metadata.Triggers
             //Разбор
             foreach (IniEntry en in Ini.Entries)
             {
-                if (!en.Name.StartsWith("_")) //Пропуск служебных ключей
                 switch (en.Section.Name)
                 {
                     case "TriggerActions":
                     case "TriggerEvents":
                     case "TriggerConditions":
                     case "TriggerCalls":
-                        TrgFunction f = ReadFunction(en);
-                        data.AddFunction(f);
+                        //Функция
+                        if (!en.Name.StartsWith("_"))
+                        {
+                            TrgFunction f = ReadFunction(en);
+                            data.AddFunction(f, f.Name);
+                        }
+                        //Имя скрипта
+                        else if (en.Name.EndsWith("_ScriptName"))
+                        {
+                            //Функция
+                            string fName = en.Name.Substring(1, en.Name.Length - "_ScriptName".Length - 1);
+                            TrgFunction f = data.GetFunction(fName);
+
+                            //Скриптовое имя
+                            string scrName = en.Value;
+                            f.ScriptName = scrName;
+                            data.AddFunction(f, scrName);
+                        }
                         break;
                 }
             }

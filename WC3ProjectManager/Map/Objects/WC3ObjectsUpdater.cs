@@ -43,6 +43,7 @@ namespace WC3ProjectManager.Map.Objects
                     obj.WC3Type = Objs.WC3Type;
                     obj.Fields["ID", 0] = new WC3ObjectField()
                     {
+                        Id = "ID",
                         Name = "ID",
                         Value = objId
                     };
@@ -64,11 +65,11 @@ namespace WC3ProjectManager.Map.Objects
                     {
                         meta = metaRecs[ptr];
                     }
-                    if (meta == null) { continue; }
+                    //if (meta == null) { continue; }
 
                     //Id
-                    string? id = meta.Id;
-                    if (id == null) { continue; }
+                    string? id = meta?.Id;
+                    //if (id == null) { continue; }
 
                     //Значение
                     object? value = slk[r, c];

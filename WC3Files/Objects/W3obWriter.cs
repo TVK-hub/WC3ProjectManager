@@ -1,4 +1,5 @@
 ﻿using System.Data;
+using System.Diagnostics;
 using System.Reflection.PortableExecutable;
 
 namespace WC3Files.Objects
@@ -43,7 +44,6 @@ namespace WC3Files.Objects
             //Id
             Writer.WriteFxString(mod.BaseId);
             Writer.WriteFxString(mod.CustomId);
-            if (mod.BaseId == "ntav") { }
 
             //Поля
             Writer.Write(mod.Fields.Count);

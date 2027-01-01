@@ -4,9 +4,9 @@
     {
         //Функции
         private Dictionary<string, TrgFunction> FunctionsDict = new();
-        internal void AddFunction(TrgFunction f)
+        internal void AddFunction(TrgFunction f, string name)
         {
-            FunctionsDict[f.Name] = f;
+            FunctionsDict[name] = f;
         }
         public TrgFunction GetFunction(string name)
         {

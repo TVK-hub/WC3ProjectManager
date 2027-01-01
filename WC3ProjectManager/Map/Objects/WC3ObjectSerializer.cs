@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Data;
+using System.Globalization;
 using WC3Files.Common.Ini;
 using WC3Files.Metadata;
 using WC3Files.Metadata.Objects;
@@ -150,7 +151,6 @@ namespace WC3ProjectManager.Map.Objects
                 else
                 {
                     f.Name = id;
-                    f.Id = "";
                 }
 
                 //Уровень

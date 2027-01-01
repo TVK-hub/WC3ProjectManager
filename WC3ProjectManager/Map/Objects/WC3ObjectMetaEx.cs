@@ -44,11 +44,16 @@ namespace WC3ProjectManager.Map.Objects
                     recs = new List<ObjMetadataRecord>(recs);
                     int i = 0; while (i < recs.Count)
                     {
-                        string id = (string.IsNullOrEmpty(obj.BaseId)) ? obj.Id : obj.BaseId;
                         ObjMetadataRecord itm = recs[i];
+                        string id = (string.IsNullOrEmpty(obj.BaseId)) ? obj.Id : obj.BaseId;
+                        string code = (string)obj.Fields.GetByName("code").Value;
                         List<string> useLst = itm.GetFieldValue("useSpecific")?.ToString().Split(',').ToList() ?? new();
                         List<string> notLst = itm.GetFieldValue("notSpecific")?.ToString().Split(',').ToList() ?? new();
-                        if ((useLst.Count > 0 && !useLst.Contains(id)) || (notLst.Count > 0 && notLst.Contains(id)))
+                        if
+                        (
+                            (useLst.Count > 0 && !useLst.Contains(id) && !useLst.Contains(code)) ||
+                            (notLst.Count > 0 && (notLst.Contains(id) || notLst.Contains(code)))
+                        )
                         {
                             recs.RemoveAt(i);
                             continue;

@@ -179,6 +179,9 @@ namespace WC3ProjectManager.Map.Import
         }
         public void SaveToProject(string dir)
         {
+            //Директория
+            if (dir != null && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
+
             //Файлы
             for (int i = 0; i < Records.Count; i++)
             {

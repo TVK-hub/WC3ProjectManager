@@ -1,10 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Data;
 using System.Linq;
+using System.Security.AccessControl;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using WC3Files.Metadata;
+using WC3Files.Metadata.Objects;
 using WC3Files.Objects;
 using WC3ProjectManager.Map.Jass.Lexer;
 using WC3ProjectManager.Map.Objects;
@@ -120,6 +124,10 @@ namespace WC3ProjectManager.Map.Jass
             StringBuilder j = new StringBuilder();
             string objLibName = "ObjectsData";
 
+            //Метаданные
+            string gameVer = WC3Project.Current.BaseBuild.GameVersion;
+            ObjMetadata metadata = WC3Metadata.GetByVers(gameVer).Objects[t];
+
             //Библиотека
             string tStr = W3objTypesEx.ToString(t);
             string libName = Path.GetFileNameWithoutExtension(fileName);
@@ -137,9 +145,11 @@ namespace WC3ProjectManager.Map.Jass
                 //Функция
                 string funcName = "Init_" + obj.Id;
                 funcs.Add("private void " + funcName + "() {");
+
+                //Поля
                 foreach (WC3ObjectField f in obj.Fields.Values)
                 {
-                    if (!string.IsNullOrEmpty(f.Id))
+                    if (!string.IsNullOrEmpty(f.Id) && metadata.Records.TryGetValue(f.Id, out ObjMetadataRecord? meta))
                     {
                         string v = f.Value.ToString().Replace("\"", "''").Replace("\\", "\\\\");
                         funcs.Add($"    SaveStr({hashName}, '{obj.Id}', '{f.Id}', \"{v}\")");

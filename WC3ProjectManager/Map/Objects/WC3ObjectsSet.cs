@@ -1,5 +1,7 @@
 ﻿using WC3Files;
 using WC3Files.Common.MPQ;
+using WC3Files.Metadata;
+using WC3Files.Metadata.Objects;
 using WC3Files.Objects;
 using WC3ProjectManager.Map.Strings;
 namespace WC3ProjectManager.Map.Objects

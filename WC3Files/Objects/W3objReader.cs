@@ -1,4 +1,6 @@
-﻿namespace WC3Files.Objects
+﻿using System.Diagnostics;
+
+namespace WC3Files.Objects
 {
     public class W3objReader
     {
@@ -51,7 +53,6 @@
             mod.CustomId = Reader.ReadFxString(4);
 
             //Поля
-            if (mod.BaseId == "ntav") { }
             int count = Reader.ReadInt32();
             for (int i = 0; i < count; i++)
             {

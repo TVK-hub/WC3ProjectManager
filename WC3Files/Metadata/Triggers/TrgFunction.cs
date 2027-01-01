@@ -14,6 +14,12 @@ namespace WC3Files.Metadata.Triggers
             set; get;
         }
 
+        //Скриптовое имя
+        public string ScriptName
+        {
+            set; get;
+        }
+
         //Параметры
         public List<string> Parameters
         {

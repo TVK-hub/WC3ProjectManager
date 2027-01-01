@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics;
+using System.Globalization;
 using WC3Files.Metadata;
 using WC3Files.Metadata.Objects;
 using WC3Files.Objects;
@@ -35,7 +36,7 @@ namespace WC3ProjectManager.Map.Objects
             set
             {
                 var f = Fields.GetByName("ID_Base");
-                if (f == null) { Fields.Create("", "ID_Base", value, 0); }
+                if (f == null) { Fields.Create("ID_Base", "ID_Base", value, 0); }
                 else { f.Value = value; }
             }
         }
@@ -53,7 +54,7 @@ namespace WC3ProjectManager.Map.Objects
             set
             {
                 var f = Fields.GetByName("ID_Parent");
-                if (f == null) { Fields.Create("", "ID_Parent", value, 0); }
+                if (f == null) { Fields.Create("ID_Parent", "ID_Parent", value, 0); }
                 else { f.Value = value; }
             }
         }
@@ -236,7 +237,7 @@ namespace WC3ProjectManager.Map.Objects
                 if (fBase == null || f.Value.ToString().Trim() != fBase.Value.ToString().Trim())
                 {
                     //Метаданные
-                    ObjMetadataRecord meta = metadata.Records[f.Id];
+                    if (!metadata.Records.TryGetValue(f.Id, out ObjMetadataRecord? meta)) { continue; }
 
                     //Изменение
                     W3objField modField = new();
