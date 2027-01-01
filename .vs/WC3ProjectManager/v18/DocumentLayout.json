@@ -3,20 +3,28 @@
   "WorkspaceRootPath": "C:\\Development\\VisualStudio\\WC3ProjectManager\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\objects\\wc3objectsset.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\objects\\wc3objectsset.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\objects\\wc3object.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\objects\\wc3object.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\import\\wc3import.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\import\\wc3import.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\objects\\wc3objectsupdater.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\objects\\wc3objectsupdater.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\objects\\wc3objectfields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\objects\\wc3objectfields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\objects\\wc3objectserializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\objects\\wc3objectserializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\objects\\wc3objectsupdater.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\objects\\wc3objectsupdater.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\objects\\wc3objectsset.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\objects\\wc3objectsset.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\map\\import\\wc3import.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|solutionrelative:wc3projectmanager\\map\\import\\wc3import.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{6011FA5C-AECD-4A8B-A29C-487887F99E3C}|WC3ProjectManager\\WC3ProjectManager.csproj|c:\\development\\visualstudio\\wc3projectmanager\\wc3projectmanager\\project\\wc3project.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -42,11 +50,39 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
+              "Title": "WC3Object.cs",
+              "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Objects\\WC3Object.cs",
+              "RelativeDocumentMoniker": "WC3ProjectManager\\Map\\Objects\\WC3Object.cs",
+              "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Objects\\WC3Object.cs",
+              "RelativeToolTip": "WC3ProjectManager\\Map\\Objects\\WC3Object.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAswA0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2027-01-01T11:30:36.69Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "WC3ObjectFields.cs",
+              "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Objects\\WC3ObjectFields.cs",
+              "RelativeDocumentMoniker": "WC3ProjectManager\\Map\\Objects\\WC3ObjectFields.cs",
+              "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Objects\\WC3ObjectFields.cs",
+              "RelativeToolTip": "WC3ProjectManager\\Map\\Objects\\WC3ObjectFields.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAAAcwEEAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2027-01-01T11:19:08.874Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "WC3Import.cs",
               "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Import\\WC3Import.cs",
               "RelativeDocumentMoniker": "WC3ProjectManager\\Map\\Import\\WC3Import.cs",
@@ -60,13 +96,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "WC3ObjectsUpdater.cs",
               "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Objects\\WC3ObjectsUpdater.cs",
               "RelativeDocumentMoniker": "WC3ProjectManager\\Map\\Objects\\WC3ObjectsUpdater.cs",
               "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Objects\\WC3ObjectsUpdater.cs",
               "RelativeToolTip": "WC3ProjectManager\\Map\\Objects\\WC3ObjectsUpdater.cs",
-              "ViewState": "AgIAACQAAAAAAAAAAAAAAC0AAAAaAAAAAAAAAA==",
+              "ViewState": "AgIAALoAAAAAAAAAAAAAAMoAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2027-01-01T10:08:35.904Z",
               "EditorCaption": "",
@@ -74,7 +110,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "WC3Project.cs",
               "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Project\\WC3Project.cs",
               "RelativeDocumentMoniker": "WC3ProjectManager\\Project\\WC3Project.cs",
@@ -88,13 +124,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "WC3ObjectSerializer.cs",
               "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Objects\\WC3ObjectSerializer.cs",
               "RelativeDocumentMoniker": "WC3ProjectManager\\Map\\Objects\\WC3ObjectSerializer.cs",
               "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Objects\\WC3ObjectSerializer.cs",
               "RelativeToolTip": "WC3ProjectManager\\Map\\Objects\\WC3ObjectSerializer.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAArwA0AAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAKIAAAAAAAAAAAAcwJQAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-31T11:08:03.38Z",
               "EditorCaption": "",
@@ -102,13 +138,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "WC3ObjectsSet.cs",
               "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Objects\\WC3ObjectsSet.cs",
               "RelativeDocumentMoniker": "WC3ProjectManager\\Map\\Objects\\WC3ObjectsSet.cs",
               "ToolTip": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3ProjectManager\\Map\\Objects\\WC3ObjectsSet.cs",
               "RelativeToolTip": "WC3ProjectManager\\Map\\Objects\\WC3ObjectsSet.cs",
-              "ViewState": "AgIAAEIAAAAAAAAAAAAkwEwAAABCAAAAAAAAAA==",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAkwE0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-31T10:59:49.033Z",
               "EditorCaption": "",
@@ -116,7 +152,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "TrgMetadata.cs",
               "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3Files\\Metadata\\Triggers\\TrgMetadata.cs",
               "RelativeDocumentMoniker": "WC3Files\\Metadata\\Triggers\\TrgMetadata.cs",
@@ -130,7 +166,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "TrgMetadataReader.cs",
               "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3Files\\Metadata\\Triggers\\TrgMetadataReader.cs",
               "RelativeDocumentMoniker": "WC3Files\\Metadata\\Triggers\\TrgMetadataReader.cs",
@@ -144,7 +180,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "WC3Metadata.cs",
               "DocumentMoniker": "C:\\Development\\VisualStudio\\WC3ProjectManager\\WC3Files\\Metadata\\WC3Metadata.cs",
               "RelativeDocumentMoniker": "WC3Files\\Metadata\\WC3Metadata.cs",

@@ -14,12 +14,16 @@ namespace WC3ProjectManager.Map.Objects
         {
             get
             {
-                return (string)Fields.GetByName("ID").Value;
+                string id = "";
+                var f = Fields.GetByName("ID");
+                if (f != null) { id = f.Value.ToString(); }
+                return id;
             }
             set
             {
                 var f = Fields.GetByName("ID");
-                f.Value = value;
+                if (f == null) { Fields.Create("ID", "ID", value, 0); }
+                else { f.Value = value; }
             }
         }
 

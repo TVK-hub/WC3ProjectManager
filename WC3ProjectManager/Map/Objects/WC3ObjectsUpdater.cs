@@ -41,12 +41,7 @@ namespace WC3ProjectManager.Map.Objects
                 {
                     obj = new WC3Object();
                     obj.WC3Type = Objs.WC3Type;
-                    obj.Fields["ID", 0] = new WC3ObjectField()
-                    {
-                        Id = "ID",
-                        Name = "ID",
-                        Value = objId
-                    };
+                    obj.Fields.Create("ID", "ID", objId, 0);
                 }
                 if (obj == null) { continue; }
 
@@ -206,7 +201,8 @@ namespace WC3ProjectManager.Map.Objects
                     {
                         obj = objBase.Clone();
                         obj.Id = id;
-                        obj.Fields["ID_Base", 0] = new WC3ObjectField("ID_Base", m.BaseId);
+                        obj.BaseId = m.BaseId;
+                        //obj.Fields["ID_Base", 0] = new WC3ObjectField("ID_Base", m.BaseId);
                         Objs[id] = obj;
                     }
                 }
